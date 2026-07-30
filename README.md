@@ -46,8 +46,9 @@ python -m pytest tests -q
 python -m madmini
 ```
 
-If `python` is not recognized on Windows, use `py -3` instead
-(`py -3 -m pip install pytest`, and so on).
+If Windows says `python` is not recognized, every command also works
+with the launcher: `py -3 -m pip install pytest`,
+`py -3 -m pytest tests -q`, and so on.
 
 ## What the toy program is
 
