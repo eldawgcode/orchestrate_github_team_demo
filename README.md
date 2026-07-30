@@ -85,3 +85,7 @@ with the launcher: `py -3 -m pip install pytest`,
 
 The full plain-English guide is `docs/Team-Workflow-Guide.pdf` in the
 real repo; the condensed rules live in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+# Stuck?
+
+Ask Elliott (workshop host), or open an issue - that is what they are for.
