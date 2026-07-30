@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    name: pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install pytest
+      - name: Run test suite
+        run: python -m pytest tests -q
+
+  data-hygiene:
+    name: data-hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail if patient-data-like files are tracked
+        run: |
+          hits=$(git ls-files | grep -Ei '\.(stl|ply|obj|zip)$|^cases/|^work/|^learning/|\.local\.json$' || true)
+          if [ -n "$hits" ]; then
+            echo "These files must never be committed (patient-data policy):"
+            echo "$hits"
+            exit 1
+          fi
+          echo "No patient-data-like files tracked."

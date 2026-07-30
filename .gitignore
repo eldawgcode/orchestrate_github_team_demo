@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+# patient scans and appliance geometry never go in git
+*.stl
+*.ply
+*.obj
+*.zip
+cases/
+work/
+outputs/
+# operator-correction training data (case-linked) and UI scratch
+learning/
+*.png
+!docs/*.png
+*.local.json
