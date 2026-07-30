@@ -8,7 +8,7 @@ def case_report(case_id, start_mm, target_mm, step_mm=2.5):
     """Build the titration report for one (anonymous) case."""
     lines = [
         f"MAD Mini case report -- {case_id}",
-        "Titartion schedule (advancement -> strap elevation):",
+        "Titration schedule (advancement -> strap elevation):",
     ]
     schedule = titration_schedule(start_mm, target_mm, step_mm)
     for i, adv in enumerate(schedule, start=1):
