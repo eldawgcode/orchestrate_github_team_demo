@@ -4,4 +4,5 @@ TEAM_NAME = "MAD Mini Crew"  # TODO(#10): the crew deserves a better name
 
 TEAM = [
     "Elliott B (lead)",
+    "Name",
 ]
